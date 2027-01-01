@@ -1,0 +1,26 @@
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+.item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--subtle);
+}
+
+.item summary {
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.item[open] summary {
+  color: var(--primary);
+}
+
+.item p {
+  max-width: 80ch;
+  margin: 0;
+  padding: 0 16px 14px;
+}

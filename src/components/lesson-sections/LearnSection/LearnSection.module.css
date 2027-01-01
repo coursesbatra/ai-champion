@@ -1,0 +1,21 @@
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.concept {
+  min-width: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--subtle);
+}
+
+.concept h3 {
+  margin: 0;
+}
+
+.concept p {
+  max-width: 80ch;
+  margin: 8px 0;
+}

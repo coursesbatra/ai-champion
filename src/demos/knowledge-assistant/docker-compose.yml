@@ -1,0 +1,40 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: knowledge
+    volumes:
+      - db-data:/var/lib/postgresql/data # the data survives when the container is removed
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d knowledge"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/knowledge
+      JWT_SECRET: ${JWT_SECRET:?set it in .env}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set it in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+      COOKIE_SECURE: "false" # only for http://localhost. Remove it on a real server with https.
+    ports:
+      - "3000:3000" # the only door to the outside: the API and the database stay private
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  db-data:

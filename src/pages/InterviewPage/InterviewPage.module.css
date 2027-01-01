@@ -1,0 +1,9 @@
+.list {
+  display: grid;
+  gap: 20px;
+}
+
+.list h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
